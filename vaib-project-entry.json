@@ -1,0 +1,27 @@
+{
+  "id": "black-tax",
+  "name": "Black Tax Budgeting Tool",
+  "description": "AI-powered budgeting tool for South Africans to manage financial obligations and compare grocery prices",
+  "emoji": "💰",
+  "tags": ["finance", "budgeting", "south-africa", "ai-powered", "flagship"],
+  "status": "featured",
+  "url": "https://black-am72z8z8v-freds-projects-7c342310.vercel.app",
+  "github": "https://github.com/YOUR_USERNAME/black-tax",
+  "features": [
+    "Black Tax Calculator with income-based brackets",
+    "Budget allocation system (10 categories)",
+    "Grocery price comparison (5 SA retailers)",
+    "Financial wisdom tips (rotating)",
+    "Professional dark theme UI",
+    "Fully responsive design"
+  ],
+  "tech": ["Next.js 15", "TypeScript", "Tailwind CSS", "Radix UI", "Vercel"],
+  "category": "finance",
+  "screenshots": [
+    "https://black-am72z8z8v-freds-projects-7c342310.vercel.app/screenshot1.png",
+    "https://black-am72z8z8v-freds-projects-7c342310.vercel.app/screenshot2.png"
+  ],
+  "demo": "https://black-am72z8z8v-freds-projects-7c342310.vercel.app",
+  "created": "2025-09-18",
+  "updated": "2025-09-18"
+}
