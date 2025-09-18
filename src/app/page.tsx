@@ -130,7 +130,7 @@ export default function BlackTaxBudgetingApp() {
   const [budgetCategories, setBudgetCategories] = useState<BudgetCategory[]>(BUDGET_CATEGORIES);
   const [totalIncome, setTotalIncome] = useState(0);
   const [blackTax, setBlackTax] = useState(0);
-  const [blackTaxRate, setBlackTaxRate] = useState(0);
+  const [blackTaxRate] = useState(0);
   const [breakdown, setBreakdown] = useState<{ amount: number; percentage: number } | null>(null);
   const [activeTipIndex, setActiveTipIndex] = useState(0);
 
@@ -244,7 +244,7 @@ export default function BlackTaxBudgetingApp() {
     if (!item) return { min: 0, max: 0, minStore: "", maxStore: "" };
     
     const prices = Object.entries(item.prices)
-      .filter(([_, price]) => price > 0)
+      .filter(([, price]) => price > 0)
       .map(([storeId, price]) => ({ storeId, price }));
     
     if (prices.length === 0) return { min: 0, max: 0, minStore: "", maxStore: "" };
@@ -428,7 +428,7 @@ export default function BlackTaxBudgetingApp() {
             <CardContent className="pt-6">
               <div className="min-h-[120px] flex items-center">
                 <p className="text-lg text-gray-200 italic transition-opacity duration-500">
-                  "{WISDOM_TIPS[activeTipIndex]}"
+                  &ldquo;{WISDOM_TIPS[activeTipIndex]}&rdquo;
                 </p>
               </div>
               <div className="flex justify-center mt-4">
@@ -598,7 +598,7 @@ export default function BlackTaxBudgetingApp() {
           <p>BLACK TAX Budgeting Tool - Helping South Africans make informed financial decisions</p>
           <p className="mt-2">Note: Black tax calculations are estimates based on common financial obligations</p>
           <p className="mt-1">Grocery prices can be updated using OpenRouter with Mistral LLM integration</p>
-        </footer>
+      </footer>
       </div>
     </div>
   );
