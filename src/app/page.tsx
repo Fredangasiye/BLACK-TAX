@@ -130,7 +130,6 @@ export default function BlackTaxBudgetingApp() {
   const [budgetCategories, setBudgetCategories] = useState<BudgetCategory[]>(BUDGET_CATEGORIES);
   const [totalIncome, setTotalIncome] = useState(0);
   const [blackTax, setBlackTax] = useState(0);
-  const [blackTaxRate] = useState(0);
   const [breakdown, setBreakdown] = useState<{ amount: number; percentage: number } | null>(null);
   const [activeTipIndex, setActiveTipIndex] = useState(0);
 
@@ -150,7 +149,6 @@ export default function BlackTaxBudgetingApp() {
     setTotalIncome(total);
     
     const rate = getBlackTaxRate(total);
-    setBlackTaxRate(rate);
     
     const tax = total * rate;
     setBlackTax(tax);
