@@ -1,0 +1,212 @@
+[
+  {
+    "itemId": "1",
+    "searchTerm": "White Bread (700g)",
+    "productName": "Albany Everyday Toaster White Bread 700g",
+    "price": 15.99,
+    "rawPrice": "R15.99"
+  },
+  {
+    "itemId": "2",
+    "searchTerm": "Brown Bread (700g)",
+    "productName": "Albany Superior Brown Bread 700g",
+    "price": 17.99,
+    "rawPrice": "R17.99"
+  },
+  {
+    "itemId": "3",
+    "searchTerm": "White Sugar (1kg)",
+    "productName": "Huletts White Sugar 1kg",
+    "price": 34.99,
+    "rawPrice": "R34.99"
+  },
+  {
+    "itemId": "4",
+    "searchTerm": "Brown Sugar (1kg)",
+    "productName": "Selati Golden Brown Sugar 1kg",
+    "price": 35.99,
+    "rawPrice": "R35.99"
+  },
+  {
+    "itemId": "5",
+    "searchTerm": "Rice (1kg)",
+    "productName": "Ritebrand Parboiled Rice 1kg",
+    "price": 24.99,
+    "rawPrice": "R24.99"
+  },
+  {
+    "itemId": "6",
+    "searchTerm": "Pasta (500g)",
+    "productName": "Toscana Macaroni Pasta 500g",
+    "price": 18.99,
+    "rawPrice": "R18.99"
+  },
+  {
+    "itemId": "7",
+    "searchTerm": "Cooking Oil (1L)",
+    "productName": "Homegrown Cooking Oil Blend 750ml",
+    "price": 32.99,
+    "rawPrice": "R32.99"
+  },
+  {
+    "itemId": "8",
+    "searchTerm": "Milk (1L)",
+    "productName": "Ritebrand Full Cream Milk 1L",
+    "price": 16.99,
+    "rawPrice": "R16.99"
+  },
+  {
+    "itemId": "9",
+    "searchTerm": "Eggs (12)",
+    "productName": "Nulaid Grade 1 Large Eggs 30 x >51g",
+    "price": 104.99,
+    "rawPrice": "R104.99"
+  },
+  {
+    "itemId": "10",
+    "searchTerm": "Butter (250g)",
+    "productName": "Black Cat Smooth Peanut Butter 250g",
+    "price": 34.99,
+    "rawPrice": "R34.99\n \n \n \n \n \n R29.99\n \n \n \n with card"
+  },
+  {
+    "itemId": "11",
+    "searchTerm": "Chicken Breast (1kg)",
+    "productName": "Chicken Breasts Per kg",
+    "price": 54.99,
+    "rawPrice": "R54.99  Per Kg"
+  },
+  {
+    "itemId": "12",
+    "searchTerm": "Ground Beef (1kg)",
+    "productName": "Value Ground Beef Per kg",
+    "price": 98.99,
+    "rawPrice": "R98.99  Per Kg"
+  },
+  {
+    "itemId": "13",
+    "searchTerm": "Pork Chops (1kg)",
+    "productName": "Pork Chops Per kg",
+    "price": 179.9,
+    "rawPrice": "R179.90  Per Kg"
+  },
+  {
+    "itemId": "14",
+    "searchTerm": "Apples (1kg)",
+    "productName": "Red Apples 1kg",
+    "price": 16.99,
+    "rawPrice": "R16.99"
+  },
+  {
+    "itemId": "15",
+    "searchTerm": "Bananas (1kg)",
+    "productName": "Ritebrand Banana Flavoured Instant Maize Porridge 1kg",
+    "price": 27.99,
+    "rawPrice": "R27.99\n \n \n \n \n save R5\n \n \n R22.99\n \n \n \n with card"
+  },
+  {
+    "itemId": "16",
+    "searchTerm": "Oranges (1kg)",
+    "productName": "Oranges 1kg",
+    "price": 19.99,
+    "rawPrice": "R19.99"
+  },
+  {
+    "itemId": "17",
+    "searchTerm": "Potatoes (1kg)",
+    "productName": "Potatoes 1kg",
+    "price": 12.99,
+    "rawPrice": "R12.99"
+  },
+  {
+    "itemId": "18",
+    "searchTerm": "Onions (1kg)",
+    "productName": "Onions 1kg",
+    "price": 16.99,
+    "rawPrice": "R16.99"
+  },
+  {
+    "itemId": "19",
+    "searchTerm": "Tomatoes (1kg)",
+    "productName": "Tomatoes 1kg",
+    "price": 24.99,
+    "rawPrice": "R24.99"
+  },
+  {
+    "itemId": "20",
+    "searchTerm": "Carrots (1kg)",
+    "productName": "Carrots 1kg",
+    "price": 14.99,
+    "rawPrice": "R14.99"
+  },
+  {
+    "itemId": "21",
+    "searchTerm": "Coke (2L)",
+    "productName": "Cascade Water Bottle 2L",
+    "price": 54.99,
+    "rawPrice": "R54.99"
+  },
+  {
+    "itemId": "22",
+    "searchTerm": "Fanta (2L)",
+    "productName": "Fanta Pineapple Flavoured Sparkling Drink 2L",
+    "price": 19.99,
+    "rawPrice": "R19.99"
+  },
+  {
+    "itemId": "23",
+    "searchTerm": "Still Water (1.5L)",
+    "productName": "Pearl Aqua Still Natural Mineral Water 5L",
+    "price": 25.99,
+    "rawPrice": "R25.99"
+  },
+  {
+    "itemId": "24",
+    "searchTerm": "Sparkling Water (1.5L)",
+    "productName": "aQuellé Granadilla Flavoured Sparkling Water 1.5L",
+    "price": 19.99,
+    "rawPrice": "R19.99"
+  },
+  {
+    "itemId": "25",
+    "searchTerm": "Coffee (200g)",
+    "productName": "NESCAFÉ Classic Instant Coffee 200g",
+    "price": 148.99,
+    "rawPrice": "R148.99"
+  },
+  {
+    "itemId": "26",
+    "searchTerm": "Tea Bags (40)",
+    "productName": "Freshpak Pure Rooibos Tea Bags 40 Pack",
+    "price": 44.99,
+    "rawPrice": "R44.99\n \n \n \n \n \n R36.99\n \n \n \n with card"
+  },
+  {
+    "itemId": "27",
+    "searchTerm": "Toilet Paper (12 rolls)",
+    "productName": "Ritebrand 1 Ply Toilet Rolls 10 Pack",
+    "price": 49.99,
+    "rawPrice": "R49.99"
+  },
+  {
+    "itemId": "28",
+    "searchTerm": "Laundry Detergent (2L)",
+    "productName": "OMO Hand Washing Powder Detergent 300g",
+    "price": 14.99,
+    "rawPrice": "R14.99"
+  },
+  {
+    "itemId": "29",
+    "searchTerm": "Dish Soap (500ml)",
+    "productName": "LUX Soft Caress Beauty Soap Bar 150g",
+    "price": 19.99,
+    "rawPrice": "R19.99"
+  },
+  {
+    "itemId": "30",
+    "searchTerm": "Shampoo (500ml)",
+    "productName": "PURITY Essentials Special Baby Shampoo 500ml",
+    "price": 79.99,
+    "rawPrice": "R79.99"
+  }
+]

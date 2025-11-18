@@ -7,26 +7,16 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Calculator, ShoppingCart, TrendingDown, TrendingUp, Lightbulb, RefreshCw } from "lucide-react";
-
-// Types
-type IncomeSource = {
-  id: string;
-  name: string;
-  amount: number;
-};
-
-type BudgetCategory = {
-  id: string;
-  name: string;
-  amount: number;
-  description: string;
-};
-
-type GroceryItem = {
-  id: string;
-  name: string;
-  category: string;
-};
+import {
+  STORES,
+  GROCERY_ITEMS,
+  BUDGET_CATEGORIES,
+  WISDOM_TIPS,
+  getBlackTaxRate,
+  type IncomeSource,
+  type BudgetCategory,
+  type GroceryItem,
+} from "@/lib/financial-data";
 
 type StorePrice = {
   [storeId: string]: number;
@@ -34,90 +24,43 @@ type StorePrice = {
 
 type GroceryItemWithPrices = GroceryItem & {
   prices: StorePrice;
+  sources: {
+    [storeId: string]: string | undefined;
+  };
 };
 
-type Store = {
-  id: string;
-  name: string;
-  color: string;
+type PriceApiResponse = {
+  items: Array<{
+    id: string;
+    name: string;
+    prices: Record<string, number>;
+    metadata: {
+      sources: Array<{
+        storeId: string;
+        productName?: string | null;
+        rawPrice?: string | null;
+      }>;
+    };
+  }>;
+  supportedStores: string[];
+  lastUpdated: string;
 };
 
-// Constants
-const GROCERY_ITEMS: GroceryItem[] = [
-  { id: "1", name: "White Bread (700g)", category: "Bakery" },
-  { id: "2", name: "Brown Bread (700g)", category: "Bakery" },
-  { id: "3", name: "White Sugar (1kg)", category: "Pantry" },
-  { id: "4", name: "Brown Sugar (1kg)", category: "Pantry" },
-  { id: "5", name: "Rice (1kg)", category: "Pantry" },
-  { id: "6", name: "Pasta (500g)", category: "Pantry" },
-  { id: "7", name: "Cooking Oil (1L)", category: "Pantry" },
-  { id: "8", name: "Milk (1L)", category: "Dairy" },
-  { id: "9", name: "Eggs (12)", category: "Dairy" },
-  { id: "10", name: "Butter (250g)", category: "Dairy" },
-  { id: "11", name: "Chicken Breast (1kg)", category: "Meat" },
-  { id: "12", name: "Ground Beef (1kg)", category: "Meat" },
-  { id: "13", name: "Pork Chops (1kg)", category: "Meat" },
-  { id: "14", name: "Apples (1kg)", category: "Fruits" },
-  { id: "15", name: "Bananas (1kg)", category: "Fruits" },
-  { id: "16", name: "Oranges (1kg)", category: "Fruits" },
-  { id: "17", name: "Potatoes (1kg)", category: "Vegetables" },
-  { id: "18", name: "Onions (1kg)", category: "Vegetables" },
-  { id: "19", name: "Tomatoes (1kg)", category: "Vegetables" },
-  { id: "20", name: "Carrots (1kg)", category: "Vegetables" },
-  { id: "21", name: "Coke (2L)", category: "Beverages" },
-  { id: "22", name: "Fanta (2L)", category: "Beverages" },
-  { id: "23", name: "Still Water (1.5L)", category: "Beverages" },
-  { id: "24", name: "Sparkling Water (1.5L)", category: "Beverages" },
-  { id: "25", name: "Coffee (200g)", category: "Beverages" },
-  { id: "26", name: "Tea Bags (40)", category: "Beverages" },
-  { id: "27", name: "Toilet Paper (12 rolls)", category: "Household" },
-  { id: "28", name: "Laundry Detergent (2L)", category: "Household" },
-  { id: "29", name: "Dish Soap (500ml)", category: "Household" },
-  { id: "30", name: "Shampoo (500ml)", category: "Personal Care" },
-];
+const formatPrice = (value: number) => `R ${value.toFixed(2)}`;
 
-const STORES: Store[] = [
-  { id: "1", name: "Shoprite", color: "bg-blue-500" },
-  { id: "2", name: "Pick n Pay", color: "bg-green-500" },
-  { id: "3", name: "Woolworths", color: "bg-purple-500" },
-  { id: "4", name: "Checkers", color: "bg-red-500" },
-  { id: "5", name: "Spar", color: "bg-yellow-500" },
-];
-
-const BUDGET_CATEGORIES: BudgetCategory[] = [
-  { id: "1", name: "Sinking funds & giving", amount: 0, description: "Future expenses, charity, tithes, gifts" },
-  { id: "2", name: "Housing", amount: 0, description: "Rent/bond" },
-  { id: "3", name: "Utilities", amount: 0, description: "Electricity, water, rates" },
-  { id: "4", name: "Groceries & household needs", amount: 0, description: "Food and household essentials" },
-  { id: "5", name: "Transport", amount: 0, description: "Fuel, public transport, car costs" },
-  { id: "6", name: "Insurance & medical aid", amount: 0, description: "Health and protection" },
-  { id: "7", name: "Debt repayments", amount: 0, description: "Loans, credit cards" },
-  { id: "8", name: "Savings & emergency fund", amount: 0, description: "Financial security" },
-  { id: "9", name: "Retirement / investments", amount: 0, description: "Future financial independence" },
-  { id: "10", name: "Lifestyle & entertainment", amount: 0, description: "Internet, phone, eating out, subscriptions" },
-];
-
-// Black tax brackets based on income
-const getBlackTaxRate = (income: number): number => {
-  if (income <= 5000) return 0.25; // 25% for low income
-  if (income <= 15000) return 0.20; // 20% for middle income
-  if (income <= 30000) return 0.15; // 15% for upper-middle income
-  return 0.10; // 10% for high income
+const formatLastUpdated = (iso: string | null) => {
+  if (!iso) return null;
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return null;
+  return date.toLocaleString("en-ZA", {
+    year: "numeric",
+    month: "short",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
 };
-
-// Wisdom tips
-const WISDOM_TIPS = [
-  "Create a separate 'family support' budget category to plan for black tax obligations",
-  "Set boundaries with family about financial expectations to avoid resentment",
-  "Consider starting a family investment fund instead of direct cash support",
-  "Teach financial literacy to family members to reduce long-term dependency",
-  "Negotiate payment plans for large family expenses rather than lump sums",
-  "Document all financial agreements with family to avoid misunderstandings",
-  "Prioritize your own financial goals before supporting others",
-  "Explore community resources and government programs that can help family members",
-  "Build an emergency fund specifically for unexpected family financial requests",
-  "Consider group life insurance to provide for family members without ongoing financial strain"
-];
 
 export default function BlackTaxBudgetingApp() {
   // Black Tax Calculator State
@@ -134,12 +77,19 @@ export default function BlackTaxBudgetingApp() {
   const [activeTipIndex, setActiveTipIndex] = useState(0);
 
   // Grocery Price Comparison State
-  const [groceryItems, setGroceryItems] = useState<GroceryItemWithPrices[]>(() => 
-    GROCERY_ITEMS.map(item => ({
+  const [groceryItems, setGroceryItems] = useState<GroceryItemWithPrices[]>(() =>
+    GROCERY_ITEMS.map((item) => ({
       ...item,
-      prices: STORES.reduce((acc, store) => ({ ...acc, [store.id]: 0 }), {})
+      prices: STORES.reduce<Record<string, number>>((acc, store) => ({
+        ...acc,
+        [store.id]: 0,
+      }), {}),
+      sources: {},
     }))
   );
+  const [lastPriceSync, setLastPriceSync] = useState<string | null>(null);
+  const [priceError, setPriceError] = useState<string | null>(null);
+  const formattedLastUpdated = formatLastUpdated(lastPriceSync);
   const [activeCategory, setActiveCategory] = useState("All");
   const [isLoadingPrices, setIsLoadingPrices] = useState(false);
 
@@ -195,34 +145,67 @@ export default function BlackTaxBudgetingApp() {
       prev.map(item => 
         item.id === itemId 
           ? { 
-              ...item, 
-              prices: { ...item.prices, [storeId]: price } 
+              ...item,
+              prices: { ...item.prices, [storeId]: price },
+              sources: {
+                ...item.sources,
+                [storeId]: price > 0 ? "Manual entry" : undefined,
+              },
             } 
           : item
       )
     );
   };
 
-  // Fetch grocery prices (simulated)
   const fetchGroceryPrices = async () => {
     setIsLoadingPrices(true);
-    
+    setPriceError(null);
+
     try {
-      // Simulate API delay
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
-      // Generate random prices for demo
-      const updatedItems = GROCERY_ITEMS.map(item => ({
-        ...item,
-        prices: STORES.reduce((acc, store) => {
-          const basePrice = Math.random() * 50 + 10;
-          return { ...acc, [store.id]: parseFloat(basePrice.toFixed(2)) };
-        }, {})
-      }));
-      
-      setGroceryItems(updatedItems);
+      const response = await fetch("/api/prices", { cache: "no-store" });
+
+      if (!response.ok) {
+        throw new Error(`Request failed with status ${response.status}`);
+      }
+
+      const data = (await response.json()) as PriceApiResponse;
+
+      setGroceryItems((prev) =>
+        prev.map((item) => {
+          const apiItem = data.items.find((entry) => entry.id === item.id);
+          if (!apiItem) {
+            return item;
+          }
+
+          const updatedPrices = { ...item.prices };
+          const updatedSources = { ...item.sources };
+
+          Object.entries(apiItem.prices).forEach(([storeId, price]) => {
+            if (typeof price === "number" && price > 0) {
+              const rounded = Number(price.toFixed(2));
+              updatedPrices[storeId] = rounded;
+              const sourceMeta = apiItem.metadata.sources.find((source) => source.storeId === storeId);
+              if (sourceMeta) {
+                const name = sourceMeta.productName?.trim();
+                const raw = sourceMeta.rawPrice?.trim();
+                const parts = [name, raw && raw !== name ? raw : undefined].filter(Boolean);
+                updatedSources[storeId] = parts.length ? parts.join(" • ") : "Automated scrape";
+              }
+            }
+          });
+
+          return {
+            ...item,
+            prices: updatedPrices,
+            sources: updatedSources,
+          };
+        })
+      );
+
+      setLastPriceSync(data.lastUpdated);
     } catch (error) {
       console.error("Error fetching grocery prices:", error);
+      setPriceError("We couldn't refresh prices right now. Please try again shortly.");
     } finally {
       setIsLoadingPrices(false);
     }
@@ -236,24 +219,86 @@ export default function BlackTaxBudgetingApp() {
     ? groceryItems 
     : groceryItems.filter(item => item.category === activeCategory);
 
+  const storeLookup = React.useMemo(() => {
+    const map: Record<string, string> = {};
+    STORES.forEach((store) => {
+      map[store.id] = store.name;
+    });
+    return map;
+  }, []);
+
+  const storeAggregates = React.useMemo(() => {
+    const totals: Record<string, { total: number; count: number }> = {};
+    STORES.forEach((store) => {
+      totals[store.id] = { total: 0, count: 0 };
+    });
+
+    groceryItems.forEach((item) => {
+      STORES.forEach((store) => {
+        const price = item.prices[store.id];
+        if (price && price > 0) {
+          totals[store.id].total += price;
+          totals[store.id].count += 1;
+        }
+      });
+    });
+
+    const entries = Object.entries(totals).map(([storeId, value]) => ({
+      storeId,
+      average: value.count > 0 ? value.total / value.count : 0,
+      count: value.count,
+    }));
+
+    const valid = entries.filter((entry) => entry.count > 0);
+
+    const cheapest = valid.length
+      ? valid.reduce((best, entry) => (entry.average < best.average ? entry : best))
+      : null;
+
+    const mostExpensive = valid.length
+      ? valid.reduce((worst, entry) => (entry.average > worst.average ? entry : worst))
+      : null;
+
+    return { entries, cheapest, mostExpensive };
+  }, [groceryItems]);
+
+  const cheapestStoreSummary = storeAggregates.cheapest
+    ? {
+        name: storeLookup[storeAggregates.cheapest.storeId] ?? "N/A",
+        average: storeAggregates.cheapest.average,
+        count: storeAggregates.cheapest.count,
+      }
+    : null;
+
+  const mostExpensiveStoreSummary = storeAggregates.mostExpensive
+    ? {
+        name: storeLookup[storeAggregates.mostExpensive.storeId] ?? "N/A",
+        average: storeAggregates.mostExpensive.average,
+        count: storeAggregates.mostExpensive.count,
+      }
+    : null;
+
   // Find min and max prices for each item
   const getItemPriceStats = (itemId: string) => {
-    const item = groceryItems.find(i => i.id === itemId);
-    if (!item) return { min: 0, max: 0, minStore: "", maxStore: "" };
-    
+    const item = groceryItems.find((i) => i.id === itemId);
+    if (!item)
+      return { min: 0, max: 0, minStore: "", maxStore: "", minProductName: undefined };
+
     const prices = Object.entries(item.prices)
       .filter(([, price]) => price > 0)
       .map(([storeId, price]) => ({ storeId, price }));
-    
-    if (prices.length === 0) return { min: 0, max: 0, minStore: "", maxStore: "" };
-    
-    const minPrice = Math.min(...prices.map(p => p.price));
-    const maxPrice = Math.max(...prices.map(p => p.price));
-    
-    const minStore = prices.find(p => p.price === minPrice)?.storeId || "";
-    const maxStore = prices.find(p => p.price === maxPrice)?.storeId || "";
-    
-    return { min: minPrice, max: maxPrice, minStore, maxStore };
+
+    if (prices.length === 0)
+      return { min: 0, max: 0, minStore: "", maxStore: "", minProductName: undefined };
+
+    const minPrice = Math.min(...prices.map((p) => p.price));
+    const maxPrice = Math.max(...prices.map((p) => p.price));
+
+    const minStore = prices.find((p) => p.price === minPrice)?.storeId || "";
+    const maxStore = prices.find((p) => p.price === maxPrice)?.storeId || "";
+    const minProductName = minStore ? item.sources[minStore] : undefined;
+
+    return { min: minPrice, max: maxPrice, minStore, maxStore, minProductName };
   };
 
   // Calculate total budget allocation
@@ -459,9 +504,19 @@ export default function BlackTaxBudgetingApp() {
           </CardHeader>
           <CardContent className="pt-6">
             <div className="space-y-6">
-              <div className="flex justify-between items-center">
-                <h3 className="text-lg font-semibold text-white">Top 30 Grocery Items</h3>
-                <Button 
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <h3 className="text-lg font-semibold text-white">Top 30 Grocery Items</h3>
+                  {formattedLastUpdated && (
+                    <p className="text-xs text-gray-400 mt-1">
+                      Last updated {formattedLastUpdated}
+                    </p>
+                  )}
+                  {priceError && (
+                    <p className="text-xs text-red-400 mt-1">{priceError}</p>
+                  )}
+                </div>
+                <Button
                   onClick={fetchGroceryPrices}
                   disabled={isLoadingPrices}
                   className="bg-green-600 hover:bg-green-700"
@@ -547,11 +602,16 @@ export default function BlackTaxBudgetingApp() {
                         {stats.min > 0 ? (
                           <div className="flex flex-col items-center">
                             <Badge variant="secondary" className="bg-green-900 text-green-200 text-xs py-1 px-2">
-                              R {stats.min.toFixed(2)}
+                              {formatPrice(stats.min)}
                             </Badge>
                             <span className="text-xs text-gray-400 mt-1">
                               {STORES.find(s => s.id === stats.minStore)?.name}
                             </span>
+                            {stats.minProductName && (
+                              <span className="text-[10px] text-gray-500 mt-1 max-w-[140px] truncate">
+                                {stats.minProductName}
+                              </span>
+                            )}
                           </div>
                         ) : (
                           <span className="text-gray-600 text-xs">-</span>
@@ -571,9 +631,15 @@ export default function BlackTaxBudgetingApp() {
                       <span className="font-medium text-gray-200">Cheapest Store</span>
                     </div>
                     <div className="text-2xl font-bold text-blue-300">
-                      {STORES[0]?.name || "N/A"}
+                      {cheapestStoreSummary ? cheapestStoreSummary.name : "No data yet"}
                     </div>
-                    <p className="text-sm text-gray-400">Based on your inputs</p>
+                    <p className="text-sm text-gray-400">
+                      {cheapestStoreSummary
+                        ? `${cheapestStoreSummary.count} item${cheapestStoreSummary.count === 1 ? "" : "s"} · Avg ${formatPrice(
+                            cheapestStoreSummary.average
+                          )}`
+                        : "Run an update to compare stores"}
+                    </p>
                   </div>
                   
                   <div className="bg-gray-800 rounded-lg p-4">
@@ -582,9 +648,15 @@ export default function BlackTaxBudgetingApp() {
                       <span className="font-medium text-gray-200">Most Expensive</span>
                     </div>
                     <div className="text-2xl font-bold text-amber-300">
-                      {STORES[3]?.name || "N/A"}
+                      {mostExpensiveStoreSummary ? mostExpensiveStoreSummary.name : "No data yet"}
                     </div>
-                    <p className="text-sm text-gray-400">Based on your inputs</p>
+                    <p className="text-sm text-gray-400">
+                      {mostExpensiveStoreSummary
+                        ? `${mostExpensiveStoreSummary.count} item${mostExpensiveStoreSummary.count === 1 ? "" : "s"} · Avg ${formatPrice(
+                            mostExpensiveStoreSummary.average
+                          )}`
+                        : "Run an update to compare stores"}
+                    </p>
                   </div>
                 </div>
               </div>

@@ -7,9 +7,15 @@
     "dev:3000": "next dev --turbopack --port 3000",
     "build": "next build --turbopack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "scrape:shoprite": "playwright test tests/shoprite-prices.spec.ts",
+    "scrape:woolworths": "playwright test tests/woolworths-prices.spec.ts",
+    "scrape:checkers": "playwright test tests/checkers-prices.spec.ts",
+    "scrape:spar": "playwright test tests/spar-prices.spec.ts",
+    "scrape:all": "npm run scrape:shoprite && npm run scrape:woolworths && npm run scrape:checkers && npm run scrape:spar"
   },
   "dependencies": {
+    "@playwright/test": "^1.56.1",
     "@radix-ui/react-label": "^2.1.7",
     "@radix-ui/react-slot": "^1.2.3",
     "class-variance-authority": "^0.7.1",

@@ -1,0 +1,26 @@
+[
+  {
+    "itemId": "1",
+    "searchTerm": "White Bread (700g)",
+    "productName": "Bread, Rolls, Wraps & Bagels",
+    "price": null
+  },
+  {
+    "itemId": "2",
+    "searchTerm": "Brown Bread (700g)",
+    "productName": "Bread, Rolls, Wraps & Bagels",
+    "price": null
+  },
+  {
+    "itemId": "3",
+    "searchTerm": "White Sugar (1kg)",
+    "productName": "White Sugars",
+    "price": null
+  },
+  {
+    "itemId": "4",
+    "searchTerm": "Brown Sugar (1kg)",
+    "productName": "Brown Sugars",
+    "price": null
+  }
+]
